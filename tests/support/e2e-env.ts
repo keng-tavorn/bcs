@@ -65,6 +65,13 @@ export function withDatabase(url: string, database: string): string {
   return u.toString()
 }
 
+/** E2E_AI_ENABLED: unset or 'true' keeps AI on, 'false' turns it off; anything else stops the run rather than test with AI on unseen. */
+function e2eAiEnabled(value: string | undefined): 'true' | 'false' {
+  if (value === undefined || value === '' || value === 'true') return 'true'
+  if (value === 'false') return 'false'
+  throw new Error(`E2E_AI_ENABLED must be true or false, not "${value}"`)
+}
+
 /** Variables the e2e server and its setup run with (on top of .env). */
 export function e2eEnv(env: NodeJS.ProcessEnv = process.env): Record<string, string> {
   if (!env.DATABASE_URL || !env.DIRECT_URL) throw new Error('DATABASE_URL and DIRECT_URL must be set (.env)')
@@ -90,7 +97,7 @@ export function e2eEnv(env: NodeJS.ProcessEnv = process.env): Record<string, str
     // AI in fixture mode (ADR-142): nothing shows while an organization keeps the AI module off, as the demo's does; the
     // AI specs switch it on for themselves (tests/e2e/ai-document-scene.ts) and play the background job there.
     // E2E_AI_ENABLED=false runs the server with AI off for the whole system, to play a scene both ways (S10-16: scene 9)
-    AI_ENABLED: env.E2E_AI_ENABLED === 'false' ? 'false' : 'true',
+    AI_ENABLED: e2eAiEnabled(env.E2E_AI_ENABLED),
     AI_MODE: 'fixture',
     // The recorded answers belong to the models the agents ask for by default (OQ-145): a model chosen in this computer's
     // .env would find none of them (AI_MODEL_MISMATCH), so e2e asks for the defaults, as CI does (.env.example leaves these blank)

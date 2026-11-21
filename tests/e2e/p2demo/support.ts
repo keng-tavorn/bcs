@@ -126,15 +126,27 @@ export function applicationOf(sheet: P2Sheet, ref: string): P2Application {
 
 const SAFE_ARG = /^[A-Za-z0-9_.:@/+-]+$/
 
-/** Runs ./scripts/s7.ts against the run's database (it checks it is the p2demo one) and returns the JSON of its last line */
-export function s7<T>(...args: string[]): T {
+/**
+ * Runs a scene script of ./scripts/ (s7 s11 …) against the run's database (it checks it is the p2demo one) and returns the
+ * JSON of its last line
+ */
+export function p2Script<T>(name: string, ...args: string[]): T {
+  if (!/^[a-z0-9-]+$/.test(name)) throw new Error(`not a scene script of phase 2: ${name}`)
   for (const arg of args) if (!SAFE_ARG.test(arg)) throw new Error(`not an argument for a scene script: ${arg}`)
-  const r = spawnSync(`pnpm exec tsx tests/e2e/p2demo/scripts/s7.ts ${args.join(' ')}`, { shell: true, encoding: 'utf8', env: { ...process.env, ...e2eEnv(), E2E_P2DEMO: '1' }, maxBuffer: 64 * 1024 * 1024 })
+  const r = spawnSync(`pnpm exec tsx tests/e2e/p2demo/scripts/${name}.ts ${args.join(' ')}`, { shell: true, encoding: 'utf8', env: { ...process.env, ...e2eEnv(), E2E_P2DEMO: '1' }, maxBuffer: 64 * 1024 * 1024 })
   // the script may print a sign-in code or a session (secrets of this test database): on failure only stderr is shown
-  if (r.status !== 0) throw new Error(`scene script s7 ${args[0] ?? ''} failed:\n${r.stderr}`)
+  if (r.status !== 0) throw new Error(`scene script ${name} ${args[0] ?? ''} failed:\n${r.stderr}`)
   return JSON.parse(r.stdout.trim().split('\n').at(-1)!) as T
 }
 
+/** Runs ./scripts/s7.ts (the scenes of S7) */
+export const s7 = <T>(...args: string[]): T => p2Script<T>('s7', ...args)
+
+/** Runs ./scripts/s11.ts (the scenes of S11: 16 17 19 22) */
+export const s11 = <T>(...args: string[]): T => p2Script<T>('s11', ...args)
+
+/** Runs ./scripts/s11-status.ts (the scenes of S11 that read the supplier's status and the report: 18 20 21) */
+export const s11Status = <T>(...args: string[]): T => p2Script<T>('s11-status', ...args)
 /** Runs ./scripts/s10.ts (the scenes of S10) against the run's database, as s7 does */
 export function s10<T>(...args: string[]): T {
   for (const arg of args) if (!SAFE_ARG.test(arg)) throw new Error(`not an argument for a scene script: ${arg}`)
@@ -323,4 +335,30 @@ export const bahtText = (amount: string) => {
 /** The Thai day N days from today, as a date input takes it */
 export function dayFromToday(days: number, at: Date = new Date()): string {
   return new Date(at.getTime() + 7 * 3_600_000 + days * 86_400_000).toISOString().slice(0, 10)
+}
+
+const daysBetween = (from: string, to: string) => Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 86_400_000)
+const plusDays = (from: string, days: number) => new Date(Date.parse(`${from}T00:00:00Z`) + days * 86_400_000).toISOString().slice(0, 10)
+
+/** Scene 17's override and payment as played on a day: what the scene asks for and checks */
+export interface OverrideDay {
+  readonly expiresOn: string
+  readonly payDate: string
+  /** the number the row expects, or null when the day is in another Buddhist year than the row's (a new year's count) */
+  readonly expectedNo: string | null
+  /** the number's shape in the day's year: RO-<พ.ศ.>-nnnnn */
+  readonly numberPattern: RegExp
+}
+
+/**
+ * The row's days of scene 17 (asked on requestedOn, last day expiresOn, the run paying on payDate) while today still lies
+ * between the asking and the last day; on any other day the same spans counted from today (the calendar offers no day
+ * before today, BR-RSK-10). The row's number holds in the row's year only: another year counts its overrides afresh.
+ */
+export function overrideOnDay(row: { readonly requestedOn: string; readonly expiresOn: string; readonly expectedNo: string }, rowPayDate: string, today: string = dayFromToday(0)): OverrideDay {
+  const inRow = row.requestedOn <= today && today <= row.expiresOn
+  const expiresOn = inRow ? row.expiresOn : plusDays(today, daysBetween(row.requestedOn, row.expiresOn))
+  const payDate = plusDays(expiresOn, daysBetween(row.expiresOn, rowPayDate))
+  const year = Number(today.slice(0, 4)) + 543
+  return { expiresOn, payDate, expectedNo: row.expectedNo.startsWith(`RO-${year}-`) ? row.expectedNo : null, numberPattern: new RegExp(`^RO-${year}-\\d{5}$`) }
 }

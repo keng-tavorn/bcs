@@ -47,7 +47,8 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
   // The workflow reports (S6-20) have a page of their own with a tab each: their charts, links and words
   const workflowTab = asked ? tabOfReport(asked) : null
   if (workflowTab) redirect(`/reports/workflow?${new URLSearchParams({ ...pick(params, ['from', 'to']), tab: workflowTab }).toString()}`)
-  // the supplier report (S7-16 · G-7) and the sourcing report (S10-15 · G-8) have a page of their own too
+  // the supplier report (S7-16 · G-7), the sourcing report (S10-15 · G-8) and the supplier risk report (S11-11 · G-9)
+  // have a page of their own too
   const ownPage = asked ? OWN_PAGES[asked] : undefined
   if (ownPage) redirect(`${ownPage}?${new URLSearchParams(pick(params, ['from', 'to'])).toString()}`)
   const reports = catalog.data.reports

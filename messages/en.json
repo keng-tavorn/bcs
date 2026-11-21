@@ -3711,6 +3711,7 @@
         "answered": "Questionnaire answers saved",
         "cancelled": "Risk assessment cancelled",
         "completed": "Risk assessment completed",
+        "evidence_purged": "Evidence files removed after the keeping period",
         "evidence_rejected": "Evidence file failed the security check",
         "evidence_uploaded": "Evidence file attached to an answer",
         "opened": "Risk assessment opened",
@@ -7940,6 +7941,7 @@
         "evidence": "Document {type}, expires {date}",
         "evidenceScope": "Document scope: {scope}",
         "files": "{count} attached file(s)",
+        "fromAi": "Proposed by AI, checked and confirmed by the supplier",
         "hint": "Only the general part and the parts you review are shown",
         "noAnswer": "No answer yet",
         "note": "Note: {note}",
@@ -11168,6 +11170,10 @@
         "description": "The system's goal measures, computed from the event log and the documents: POs through BCS, approvals by the DOA, speed, budget control and approvals on LINE.",
         "name": "KPI G-1 to G-5"
       },
+      "RSK_G9": {
+        "description": "The share of high-risk suppliers whose first PO passed the risk gate with a completed assessment, with the suppliers by tier, pending assessments, overrides and registry flags",
+        "name": "High-risk suppliers assessed before their first PO (G-9)"
+      },
       "SRC_G8": {
         "description": "Savings of the awards against the requests they came from, by kind of baseline and by quarter, with the business days from opening an RFx to approving its award",
         "name": "Sourcing savings (G-8)"
@@ -12635,6 +12641,7 @@
     },
     "assessment": {
       "ai": {
+        "answerConfirmed": "Proposed by AI, checked and confirmed by the person who answered",
         "checks": {
           "EVIDENCE_MISSING": "No certificate in the system confirms this answer yet. Check it before you confirm."
         },
@@ -12716,6 +12723,115 @@
       "validUntil": "Valid until",
       "work": "The work assessed",
       "workScopes": "Standards the work needs"
+    },
+    "file": {
+      "actor": {
+        "MEMBER": "{name}",
+        "OTHER": "Administrator",
+        "SUPPLIER": "Supplier contact",
+        "SYSTEM": "System"
+      },
+      "aiConfirmed": "Proposed by AI, confirmed by a person",
+      "answerLine": "{code}: {option}",
+      "answers": "{count} answers",
+      "assessmentRow": "{number} · {status}",
+      "assessments": "Assessments",
+      "back": "Back to the risk overview",
+      "cancel": "Cancel",
+      "cap": "Cap {cap} · used {used}",
+      "categories": "Categories (comma separated)",
+      "completed": "Completed {date} · valid until {until}",
+      "currentAssessment": "Assessment in force {number}",
+      "documentRow": "{type} · {scope} · expires {date}",
+      "draftNumber": "No number yet",
+      "evidence": "Evidence",
+      "evidenceNote": "Files open from the assessment page for those allowed to view evidence",
+      "export": "Export to Excel",
+      "exportNote": "The file is made anew each time and the download is recorded",
+      "fileRow": "{name} · used for {number} {code}",
+      "heading": "Risk file · {supplier}",
+      "inherent": "Inherent tier {tier}",
+      "intro": "Every assessment of this supplier with its answers and their source, the evidence, the reviewers' results, the overrides and the reassessments",
+      "no": "No",
+      "noAssessments": "No assessment of this supplier yet",
+      "noEvidence": "No document or file has been used in an answer yet",
+      "noOverrides": "No override for this supplier",
+      "noReviews": "No reassessment yet",
+      "noScope": "No scope",
+      "noTimeline": "No event yet",
+      "notAssessed": "Not assessed",
+      "notUsed": "No PO used it yet",
+      "openAssessment": "Open the assessment",
+      "openIntro": "Answer the screening questions of the work this supplier will do; the questions and the inherent tier follow from them",
+      "openOverride": "Override being asked for",
+      "openSubmit": "Open the assessment",
+      "openTitle": "Open a new assessment",
+      "opened": "Opened {date}",
+      "opening": "Opening…",
+      "overrideAny": "Any PO of the supplier",
+      "overrideFor": "For PO {number}",
+      "overrides": "Overrides",
+      "points": "{points} points · tier {tier}",
+      "reason": "Reason: {reason}",
+      "registry": {
+        "CEASED": "Ceased",
+        "NONE": "None",
+        "NOT_FOUND": "Not in the registry",
+        "VAT_CANCELLED": "VAT cancelled"
+      },
+      "registryFlag": "Registry flag",
+      "reviewDone": "Completed {date}",
+      "reviewReason": {
+        "OVERRIDE_EXPIRED": "Override expired",
+        "SCHEDULED": "Due by cycle",
+        "STATUS_CHANGED": "Registry status changed"
+      },
+      "reviewRow": "{reason} · due {date}",
+      "reviewStatus": {
+        "CANCELLED": "Cancelled",
+        "DONE": "Completed",
+        "OPEN": "Open"
+      },
+      "reviews": "Reassessments",
+      "scan": {
+        "CLEAN": "Scan passed",
+        "INFECTED": "Failed the scan",
+        "NOT_REQUIRED": "No scan needed",
+        "NOT_SCANNED": "Not scanned",
+        "PENDING": "Being scanned"
+      },
+      "screening": {
+        "accessesPremises": "The supplier enters our premises",
+        "accessesSystems": "The supplier accesses our information systems",
+        "processesPersonalData": "The supplier processes personal data for us"
+      },
+      "slot": "Round {round} slot {slot} · {domains} · {name}",
+      "slotStatus": {
+        "CANCELLED": "Cancelled",
+        "OPEN": "Open",
+        "PASSED": "Passed",
+        "RETURNED": "Returned"
+      },
+      "slots": "Reviewers",
+      "source": {
+        "EVIDENCE": "Answered by evidence",
+        "EXPLICIT": "Answered by the supplier",
+        "ON_BEHALF": "Filled in by procurement"
+      },
+      "status": "Status",
+      "summary": "Risk status",
+      "taxId": "Tax ID",
+      "taxIdMasked": "Partly hidden: the number of an individual",
+      "tier": "Tier",
+      "timeline": "Timeline",
+      "title": "Supplier risk file",
+      "toSupplier": "Open the supplier",
+      "until": "Valid until {date}",
+      "usedBy": "Used by PO {list}",
+      "usedFor": "Used for {list}",
+      "validUntil": "Valid until",
+      "workScopes": "Standards the work asks for, e.g. ISO 27001 (comma separated)",
+      "yes": "Yes"
     },
     "override": {
       "detail": {
@@ -12850,7 +12966,177 @@
         "RETURNED": "Returned for changes"
       },
       "toList": "Back to the overrides"
+    },
+    "overview": {
+      "all": "All",
+      "assessmentRow": "{number} · {supplier}",
+      "attention": "Needs attention",
+      "attentionHint": "By default: suppliers due soon, overdue or to be reassessed",
+      "columns": {
+        "status": "Status",
+        "supplier": "Supplier",
+        "tier": "Tier",
+        "validUntil": "Valid until"
+      },
+      "due": "Due {date}",
+      "emptyAssessments": "No open assessment",
+      "emptyOverrides": "No override being asked for or about to expire",
+      "emptyReviews": "No open reassessment",
+      "emptySlots": "No reviewer task open",
+      "emptySuppliers": "No supplier matches the filter",
+      "expiring": "Expiring soon",
+      "filterStatus": "Status",
+      "filterTier": "Tier",
+      "filters": "Filters",
+      "intro": "Suppliers that need attention, open assessments, open reviewer tasks and overrides",
+      "lastActivity": "Last activity {date}",
+      "more": "Showing {shown} of {total}",
+      "noDate": "-",
+      "noTier": "No tier yet",
+      "overrideRow": "{number} · {supplier}",
+      "reviewRow": "{supplier} · {reason}",
+      "slotRow": "{number} · {supplier}",
+      "slotWho": "{domains} · {name} · since {date}",
+      "tab": {
+        "assessments": "Open assessments",
+        "overrides": "Overrides",
+        "reviews": "Reassessments",
+        "slots": "Open reviewer tasks",
+        "suppliers": "Suppliers"
+      },
+      "tabs": "Parts of the overview",
+      "title": "Supplier risk",
+      "toOverrides": "All overrides",
+      "toReviews": "Your review tasks"
+    },
+    "supplierStatus": {
+      "CURRENT": "Assessed",
+      "EXPIRING": "Due soon",
+      "IN_PROGRESS": "Being assessed",
+      "NOT_ASSESSED": "Not assessed",
+      "OVERDUE": "Overdue",
+      "REASSESS_REQUIRED": "Reassessment required"
     }
+  },
+  "riskReport": {
+    "back": "Back to reports",
+    "export": {
+      "hint": "An Excel file of the suppliers counted in G-9, for the same period and scope you see, with its checksum.",
+      "title": "Export"
+    },
+    "flagged": {
+      "caption": "Suppliers with a registry flag",
+      "columns": {
+        "flag": "Registry flag",
+        "flaggedAt": "Flagged",
+        "supplier": "Supplier"
+      },
+      "emptyHint": "Suppliers the registry reports an unusual status for show here.",
+      "emptyTitle": "No supplier with a registry flag",
+      "flag": {
+        "CEASED": "Ceased",
+        "NOT_FOUND": "Not found",
+        "VAT_CANCELLED": "Out of VAT"
+      },
+      "intro": "Suppliers the registry reports as ceased, out of VAT or not found, as of now.",
+      "title": "Suppliers with a registry flag ({count})"
+    },
+    "g9": {
+      "caption": "High-risk suppliers whose first PO was sent in this period, with what let the PO through",
+      "columns": {
+        "passedWith": "Passed with",
+        "po": "First PO",
+        "submittedAt": "PO sent",
+        "supplier": "Supplier"
+      },
+      "denominator": "High-risk suppliers with their first PO in this period",
+      "emptyHint": "Try a longer period: each supplier has its first PO only once.",
+      "emptyTitle": "No high-risk supplier had its first PO in this period",
+      "hint": "Counts the suppliers whose first PO (cancelled POs aside) was sent in this period and passed the gate at high risk. A supplier let through by an override counts as not assessed. Rounded down to 2 decimals.",
+      "listTitle": "Suppliers counted in G-9 ({count})",
+      "none": "No high-risk supplier had its first PO in this period yet",
+      "numerator": "Assessed before the first PO",
+      "ofSuppliers": "{count, plural, one {# supplier} other {# suppliers}}",
+      "rate": "Share",
+      "source": {
+        "ASSESSMENT": "Completed assessment",
+        "NOT_REQUIRED": "Not required",
+        "OVERRIDE": "Override"
+      },
+      "title": "High-risk suppliers assessed before their first PO (G-9)"
+    },
+    "intro": "High-risk suppliers assessed before their first PO (KPI G-9), the suppliers by tier, pending assessments, suppliers past their cycle, overrides and registry flags. The figures come from the system, not from AI.",
+    "moduleOff": "This organization has not switched on the supplier risk module, so this report is not available yet.",
+    "noNumber": "No number yet",
+    "overdue": {
+      "caption": "Suppliers past their assessment cycle",
+      "columns": {
+        "supplier": "Supplier",
+        "tier": "Tier",
+        "validUntil": "Valid until"
+      },
+      "emptyHint": "Suppliers whose assessment has expired show here.",
+      "emptyTitle": "No supplier past its cycle",
+      "intro": "Their latest assessment has expired and no new one is complete, as of today.",
+      "title": "Suppliers past their cycle ({count})"
+    },
+    "overrides": {
+      "caption": "Approved overrides with what they let out and who asked",
+      "columns": {
+        "expiresOn": "Valid until",
+        "override": "Number",
+        "requestedBy": "Requested by",
+        "status": "Status",
+        "supplier": "Supplier",
+        "used": "Used"
+      },
+      "emptyHint": "Approved overrides show here with their POs and the amount used.",
+      "emptyTitle": "No override yet",
+      "status": {
+        "EXPIRED": "Expired",
+        "OPEN": "Open"
+      },
+      "summary": "Open {open} · Expired {expired} · Used for a PO {used}",
+      "title": "Risk gate overrides",
+      "usedValue": "{count} PO · {amount} of {cap} baht"
+    },
+    "pending": {
+      "caption": "Assessments open past their due time",
+      "columns": {
+        "assessment": "Assessment",
+        "escalatedAt": "Overdue since",
+        "openedAt": "Opened",
+        "status": "Status",
+        "supplier": "Supplier"
+      },
+      "emptyHint": "Assessments open past their due time show here.",
+      "emptyTitle": "No pending assessment",
+      "intro": "Assessments open longer than the escalation time of supplier applications (business days), as of now, whatever the period.",
+      "status": {
+        "DRAFT": "Waiting for the supplier",
+        "IN_REVIEW": "Waiting for reviewers",
+        "RETURNED": "Returned for changes"
+      },
+      "title": "Pending assessments ({count})"
+    },
+    "periodLabel": "First PO sent between",
+    "run": "Show this period",
+    "tier": {
+      "HIGH": "High",
+      "LOW": "Low",
+      "MEDIUM": "Medium",
+      "none": "Never assessed"
+    },
+    "tiers": {
+      "caption": "Suppliers by risk tier",
+      "columns": {
+        "suppliers": "Suppliers",
+        "tier": "Tier"
+      },
+      "intro": "Active suppliers now, by their latest risk tier. Suppliers never assessed are apart from low risk.",
+      "title": "Suppliers by tier"
+    },
+    "title": "Supplier risk report"
   },
   "riskReview": {
     "decide": {
@@ -12891,6 +13177,7 @@
       "dueAt": "Review by",
       "evidenceDocument": "Certificate {type}, scope {scope}, valid until {date}",
       "file": "File {name} · {scan}",
+      "fromAi": "Proposed by AI, checked and confirmed by the supplier",
       "heading": "Review assessment {number} · {supplier}",
       "intro": "You review {domains} · review round {round}",
       "noQuestions": "This assessment has no questions in your part. Decide from what the work is.",
@@ -13123,6 +13410,7 @@
       "reports": "Reports",
       "requestTypes": "Request types",
       "requests": "Requests",
+      "risk": "Supplier risk",
       "riskQuestionnaire": "Supplier risk questionnaire",
       "riskTiers": "Supplier risk tiers",
       "savings": "Savings",
@@ -14761,7 +15049,9 @@
       "info": "Details",
       "label": "Parts of the supplier",
       "portal": "Portal",
-      "portalTitle": "Use of the supplier portal"
+      "portalTitle": "Use of the supplier portal",
+      "risk": "Risk",
+      "riskTitle": "Risk file"
     }
   },
   "supplierDocs": {

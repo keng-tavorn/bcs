@@ -28,7 +28,7 @@ import type { EventDraft } from '@/server/events/append'
 import type { OutboxDraft } from '@/server/events/outbox'
 import type { NotificationDraft } from '@/server/notifications/create'
 import { enqueueSupplierNotice } from '@/server/notifications/supplier-notices'
-import { applyAiAssist, assertNoPendingAiReview, type AiAssist } from '../ai/assist-contract'
+import { aiProposedValues, applyAiAssist, assertNoPendingAiReview, type AiAssist } from '../ai/assist-contract'
 import { defineCommand, runCommand, type CommandOutcome, type RunOptions } from '../_pipeline'
 import { requireModule } from '../modules'
 import { issueDocumentNumber } from '../numbering'
@@ -188,7 +188,7 @@ export async function evidenceAnswerableCodes(tx: TenantTx, supplierId: string, 
 async function clearAnswer(tx: TenantTx, answer: { readonly id: string; readonly source: string }): Promise<void> {
   const files = { subjectType: 'RiskAnswer', subjectId: answer.id, kind: 'RISK_EVIDENCE' } as const
   if (answer.source !== 'EVIDENCE' && (await tx.fileLink.count({ where: files })) > 0) {
-    await tx.riskAnswer.update({ where: { id: answer.id }, data: { optionCode: null, points: 0, evidenceDocumentId: null } })
+    await tx.riskAnswer.update({ where: { id: answer.id }, data: { optionCode: null, points: 0, evidenceDocumentId: null, agentActionId: null } })
     return
   }
   await tx.fileLink.deleteMany({ where: files })
@@ -458,6 +458,12 @@ async function saveAnswers(tx: TenantTx, ctx: Ctx, input: z.infer<typeof AnswerI
   if (a.version !== input.expectedVersion) return fail('CONFLICT_VERSION', 'the assessment changed since it was opened', { currentVersion: a.version })
   const questions = questionsOf(a)
   const changed: string[] = []
+  // BR-AI-33: the answers the person kept as the AI proposed them — a tick (aiAssist.confirmedPaths answers.<code>) counts
+  // only for the very option the AI proposed; a tick sent with another option is the person's own answer (applyAiAssist
+  // below records it as changed: the action closes EDITED)
+  const proposed = input.aiAssist ? await aiProposedValues(tx, input.aiAssist.agentActionId) : {}
+  const ticked = new Set(input.aiAssist?.confirmedPaths ?? [])
+  const keptFromAi = (code: string, optionCode: string) => ticked.has(`answers.${code}`) && proposed[`answers.${code}`] === optionCode
   for (const item of input.answers) {
     const q = questions.find((x) => x.code === item.questionCode)
     if (!q) return fail('VALIDATION_FAILED', `${item.questionCode} is not a question of this assessment`, { reason: 'QUESTION_NOT_IN_SET', questionCode: item.questionCode })
@@ -483,6 +489,9 @@ async function saveAnswers(tx: TenantTx, ctx: Ctx, input: z.infer<typeof AnswerI
       // a confirmed evidence answer keeps its document (BR-RSK-05: it is checked again on every save and send)
       evidenceDocumentId: existing?.source === 'EVIDENCE' || (existing?.evidenceDocumentId && existing.optionCode === option.code) ? existing.evidenceDocumentId : null,
       evidenceAiReadable: item.evidenceAiReadable ?? existing?.evidenceAiReadable ?? false,
+      // the AI's value a person confirmed (RiskAnswer.agentActionId · BR-AI-33): set when confirmed now, kept while the
+      // answer stays that value, gone once the person chooses another
+      agentActionId: input.aiAssist && keptFromAi(q.code, option.code) ? input.aiAssist.agentActionId : existing?.agentActionId && existing.optionCode === option.code ? existing.agentActionId : null,
       ...by,
     }
     if (existing) await tx.riskAnswer.update({ where: { id: existing.id }, data: values })

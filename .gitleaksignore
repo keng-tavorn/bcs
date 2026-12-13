@@ -25,3 +25,4 @@ ae61b1dd1ec3de4c34d9ef70f65b1f55d1e2c288:tests/unit/logger.test.ts:generic-api-k
 ae61b1dd1ec3de4c34d9ef70f65b1f55d1e2c288:tests/unit/logger.test.ts:generic-api-key:22
 ae61b1dd1ec3de4c34d9ef70f65b1f55d1e2c288:tests/unit/logger.test.ts:generic-api-key:25
 a323dcae12caf22e5844405f097415f5a3479352:tests/unit/env.test.ts:generic-api-key:37
+2f1b1f534fd9746722b5ee30c2dfe2ec0cce7366:docs/reports/security-scan.md:generic-api-key:59

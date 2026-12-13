@@ -56,7 +56,8 @@ override ทุกตัวอยู่ใน `pnpm-workspace.yaml` และจ
 | ผล | สถานะ |
 | --- | --- |
 | 5 รายการใน `scripts/migrations.lock.json` | ไม่ใช่ secret: sha256 ของ migration ที่ apply แล้ว · ยกเว้นทั้งไฟล์ใน `.gitleaks.toml` (ไฟล์เดียวที่ยกเว้นทั้งไฟล์) |
-| 25 รายการใน `tests/` (เช่น `TEST_CHANNEL_SECRET = '0123456789abcdef…'` `INNGEST_SIGNING_KEY: 'signkey-prod-123'`) | ไม่ใช่ secret: ค่าปลอมที่เทสต์ใช้ตรวจลายเซ็น การเข้ารหัส และการซ่อนข้อมูลใน log · ยกเว้นทีละ fingerprint ใน `.gitleaksignore` · เทสต์ใหม่ที่ใส่ค่าปลอมแบบนี้ต้องเพิ่ม fingerprint เอง |
+| 1 รายการในรายงานนี้เอง (commit `2f1b1f53` ยกค่าปลอมของเทสต์มาเป็นตัวอย่าง พบใน CI รอบแรก) | ไม่ใช่ secret: ยกเว้นด้วย fingerprint และเอาตัวอย่างออกจากรายงานแล้ว · รายงานนี้ห้ามยกค่าจากเทสต์มาอีก |
+| 25 รายการใน `tests/` (เช่น channel secret ที่เป็นเลขฐานสิบหกเรียงกัน และ signing key ของ Inngest ที่เป็นคำปลอม) | ไม่ใช่ secret: ค่าปลอมที่เทสต์ใช้ตรวจลายเซ็น การเข้ารหัส และการซ่อนข้อมูลใน log · ยกเว้นทีละ fingerprint ใน `.gitleaksignore` · เทสต์ใหม่ที่ใส่ค่าปลอมแบบนี้ต้องเพิ่ม fingerprint เอง |
 
 นอกจาก 30 รายการนี้ gitleaks ไม่พบอะไรในประวัติ git (953 commit ที่ไม่ใช่ merge) และ `.env` ไม่เคยถูก commit
 

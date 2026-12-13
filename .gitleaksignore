@@ -1,0 +1,27 @@
+# gitleaks findings that are not secrets (NEW-140 · docs/reports/security-scan.md): fake values that tests
+# feed to signature, encryption and log-redaction code. One fingerprint per line: commit:file:rule:line
+929037895f0cdc4c169cc3ea0c67ef68005fdb41:tests/unit/supplier-application-task.test.ts:generic-api-key:17
+c36ed658de84a826260995274c7c455e2bb70b08:tests/integration/supplier-contacts.test.ts:generic-api-key:125
+00795823327d0ef8508cded951334db9ba9d884b:tests/unit/liff-session-keeper.test.ts:generic-api-key:11
+67c42d061ff2cf8760f9a5a8340e012545cfa7a9:tests/e2e/admin-line.spec.ts:generic-api-key:111
+67c42d061ff2cf8760f9a5a8340e012545cfa7a9:tests/unit/settings-screens.test.ts:generic-api-key:155
+67c42d061ff2cf8760f9a5a8340e012545cfa7a9:tests/unit/settings-screens.test.ts:generic-api-key:157
+6fa44e60770211fda45b3807aef8b4b7007dfb2e:tests/unit/line-flex.test.ts:generic-api-key:33
+52027cb4329cce2d884b848271d1b587d8a80392:tests/integration/line-webhook-cli.test.ts:generic-api-key:25
+52027cb4329cce2d884b848271d1b587d8a80392:tests/unit/line-simulate.test.ts:generic-api-key:21
+52027cb4329cce2d884b848271d1b587d8a80392:tests/unit/line-simulate.test.ts:generic-api-key:22
+52027cb4329cce2d884b848271d1b587d8a80392:tests/unit/pin-env.test.ts:generic-api-key:46
+52027cb4329cce2d884b848271d1b587d8a80392:tests/integration/liff-session.test.ts:generic-api-key:542
+52027cb4329cce2d884b848271d1b587d8a80392:tests/integration/line-webhook.test.ts:generic-api-key:40
+7eab96eb912a2456701b7d161f6e9f6b5b2323d4:tests/support/fake-line.ts:generic-api-key:10
+7eab96eb912a2456701b7d161f6e9f6b5b2323d4:tests/unit/line-env.test.ts:generic-api-key:44
+7eab96eb912a2456701b7d161f6e9f6b5b2323d4:tests/unit/secret-box.test.ts:generic-api-key:12
+7eab96eb912a2456701b7d161f6e9f6b5b2323d4:tests/integration/line-channel-connection.test.ts:generic-api-key:52
+7eab96eb912a2456701b7d161f6e9f6b5b2323d4:tests/unit/line-fake.test.ts:generic-api-key:48
+fc57a66cd27103ec8da3580ce2d64f940d04e699:tests/unit/action-link-shapes.test.ts:generic-api-key:9
+fc57a66cd27103ec8da3580ce2d64f940d04e699:tests/unit/action-link-shapes.test.ts:generic-api-key:10
+43d8ad4827ab5a062b36bf81d965e781a1816462:tests/unit/logger.test.ts:generic-api-key:108
+ae61b1dd1ec3de4c34d9ef70f65b1f55d1e2c288:tests/unit/logger.test.ts:generic-api-key:21
+ae61b1dd1ec3de4c34d9ef70f65b1f55d1e2c288:tests/unit/logger.test.ts:generic-api-key:22
+ae61b1dd1ec3de4c34d9ef70f65b1f55d1e2c288:tests/unit/logger.test.ts:generic-api-key:25
+a323dcae12caf22e5844405f097415f5a3479352:tests/unit/env.test.ts:generic-api-key:37

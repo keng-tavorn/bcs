@@ -1,0 +1,9 @@
+# gitleaks (NEW-140, NFR-SEC-10): CI scans the whole git history with the default rules plus this file.
+# A finding that is not a secret goes in .gitleaksignore by fingerprint, one at a time, with the reason in
+# docs/reports/security-scan.md; never allow a whole folder such as tests/.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "sha256 checksums of applied migrations (scripts/check-migrations), not secrets"
+paths = ['''^scripts/migrations\.lock\.json$''']

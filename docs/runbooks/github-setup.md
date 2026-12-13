@@ -75,7 +75,7 @@ agent จะรัน `git remote add origin <URL>` แล้วบอกคำ�
    - **Restrict deletions**
    - **Block force pushes**
    - **Require a pull request before merging** ตั้ง Required approvals เป็น **0** (ดูหัวข้อ CODEOWNERS ด้านล่าง)
-   - **Require status checks to pass** → ในช่องใส่ชื่อ status check พิมพ์ชื่อที่ agent บอก (เช่น `verify`) แล้วกดเครื่องหมาย **+** หรือเลือกจากรายการที่ขึ้นมา
+   - **Require status checks to pass** → ในช่องใส่ชื่อ status check พิมพ์ชื่อที่ agent บอก (เช่น `verify`) แล้วกดเครื่องหมาย **+** หรือเลือกจากรายการที่ขึ้นมา · เพิ่ม `security-scan` ด้วยอีกช่อง (NEW-140: สแกน dependency secret และโค้ด)
 7. กด **Create**
 8. พิมพ์บอก agent: "ตั้ง ruleset ของ main แล้ว" agent จะทดสอบด้วย PR
 

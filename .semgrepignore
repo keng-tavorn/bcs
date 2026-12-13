@@ -1,0 +1,18 @@
+# Semgrep (NEW-140, NFR-SEC-10) scans the code that ships and the scripts that touch the database or files.
+# Tests feed fake secrets and hostile input on purpose; generated, vendored and built files are not ours to fix.
+node_modules/
+.next/
+.next-e2e/
+.e2e-runs/
+.worktrees/
+.claude/
+scratch/
+coverage/
+test-results/
+src/server/db/generated/
+tests/
+docs/
+assets/
+mobile/
+patches/
+*.min.js

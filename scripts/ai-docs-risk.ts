@@ -33,6 +33,8 @@ const taxIdText = (t: string) => `${t[0]}-${t.slice(1, 5)}-${t.slice(5, 10)}-${t
 const NOTE = '<p class=note>เอกสารสังเคราะห์สำหรับชุดประเมิน AI ของ BCS ไม่ใช่เอกสารจริงของบริษัทใด</p>'
 
 function paper(c: RiskCase): string {
+  // Every value of the case passes through esc() here and below, and the cases are our own synthetic YAML (NEW-140)
+  // nosemgrep: javascript.express.security.injection.raw-html-format.raw-html-format
   const sections = (c.sections ?? []).map((s, i) => `<h2>${i + 1}. ${esc(s.heading)}</h2><p>${esc(s.body)}</p>`).join('')
   return `
     <div class=org>${esc(c.supplier)}</div>

@@ -67,7 +67,7 @@ features:
     evidence:
       - tests/unit/env.test.ts
     verifiedBy: null
-    notes: ""
+    notes: "NEW-140 (NFR-SEC-10): CI job security-scan runs pnpm audit (high and above), gitleaks on the whole history and Semgrep OSS; staging deploys only when verify and security-scan pass; first results in docs/reports/security-scan.md"
   FR-PLT-007:
     status: done
     step: S1

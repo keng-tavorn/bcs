@@ -84,6 +84,9 @@ beforeAll(async () => {
   setAiRuntimeForTests(FIXTURE)
   expect(await updateAgentSetting(org.ctxOf('admin', MON), { agent: 'SOURCING', enabled: true }, key())).toMatchObject({ ok: true })
   expect((await runMonthlyGrant(org.organizationId, MON)).ok).toBe(true)
+  // The summary written ahead runs on the wall clock, so it charges today's month, not MON's: grant it too, or the
+  // case fails as AI_CREDITS_EXHAUSTED from the first day of a later month (found in NEW-140, 2026-12-13)
+  expect((await runMonthlyGrant(org.organizationId, new Date())).ok).toBe(true)
   setAiClientForTests(fake)
 })
 

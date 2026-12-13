@@ -88,6 +88,9 @@ describe('[FR-DOA-101/AC2] the LINE card carries one price badge, counts and per
     const json = JSON.stringify(card)
     expect(json).toContain('สูงกว่าค่ากลางย้อนหลัง 1 รายการ สูงสุด +12%')
     expect(json.match(/ค่ากลางย้อนหลัง/g)).toHaveLength(1)
-    for (const words of [DRILL, 'ตลับเมตร', '2,700', '2700', '150.00', '2,400']) expect(json, words).not.toContain(words)
+    // The task id in the links is a time-ordered UUID whose hex can hold '2700' (found in NEW-140, 2026-12-13); a
+    // price never travels in a link, so the words are looked for in the card without them
+    const shown = json.replace(/https:\/\/bcs\.test\/tasks\/[0-9a-f-]+/g, 'LINK')
+    for (const words of [DRILL, 'ตลับเมตร', '2,700', '2700', '150.00', '2,400']) expect(shown, words).not.toContain(words)
   })
 })

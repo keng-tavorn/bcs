@@ -25,6 +25,7 @@ import {
 } from "@/ui/shadcn/tooltip"
 import { PanelLeftIcon } from "lucide-react"
 import { SIDEBAR_STATE_COOKIE, SIDEBAR_STATE_MAX_AGE_S } from "@/lib/constants"
+import { preferenceCookie } from "@/lib/preference-cookie"
 
 export const SIDEBAR_COOKIE_NAME = SIDEBAR_STATE_COOKIE
 export const SIDEBAR_COOKIE_MAX_AGE = SIDEBAR_STATE_MAX_AGE_S
@@ -85,7 +86,7 @@ function SidebarProvider({
       _setOpen(openState)
 
       // This sets the cookie to keep the sidebar state.
-      document.cookie = `${SIDEBAR_COOKIE_NAME}=${openState}; path=/; max-age=${SIDEBAR_COOKIE_MAX_AGE}`
+      document.cookie = preferenceCookie(SIDEBAR_COOKIE_NAME, String(openState), SIDEBAR_COOKIE_MAX_AGE, location.protocol === "https:")
     },
     [setOpenProp, open]
   )

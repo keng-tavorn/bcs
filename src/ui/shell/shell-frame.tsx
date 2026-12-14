@@ -2,6 +2,7 @@
 
 import { usePathname } from 'next/navigation'
 import { useState, type ReactNode } from 'react'
+import { preferenceCookie } from '@/lib/preference-cookie'
 import { SIDEBAR_COOKIE_MAX_AGE, SIDEBAR_COOKIE_NAME, SidebarProvider } from '../shadcn/sidebar'
 import { TooltipProvider } from '../shadcn/tooltip'
 
@@ -27,7 +28,7 @@ export function ShellFrame({ defaultOpen, children }: { defaultOpen: boolean; ch
       return
     }
     setPreference(next)
-    document.cookie = `${SIDEBAR_COOKIE_NAME}=${next}; path=/; max-age=${SIDEBAR_COOKIE_MAX_AGE}; samesite=lax`
+    document.cookie = preferenceCookie(SIDEBAR_COOKIE_NAME, String(next), SIDEBAR_COOKIE_MAX_AGE, location.protocol === 'https:')
   }
 
   return (

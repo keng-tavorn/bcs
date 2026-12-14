@@ -11,6 +11,7 @@ node_modules/
 __pycache__/
 .next/
 .next-e2e/
+.next-zap/
 .e2e-runs/
 out/
 next-env.d.ts

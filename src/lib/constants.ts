@@ -78,6 +78,8 @@ export const PO_NOTE_MAX_LENGTH = 2000
 export const PAYMENT_TERM_MAX_DAYS = 3650
 /** The language cookie is remembered for a year (FR-PLT-002 AC2) */
 export const LOCALE_COOKIE_MAX_AGE_SECONDS = 365 * 24 * 60 * 60
+/** HSTS max-age: two years, the value browsers' preload lists ask for (NFR-SEC-02 · src/lib/security-headers.ts) */
+export const HSTS_MAX_AGE_SECONDS = 2 * 365 * 24 * 60 * 60
 /** A LINE ID token is a JWT of a few hundred bytes; anything far longer is refused before it is sent to LINE */
 export const LIFF_ID_TOKEN_MAX_LENGTH = 8192
 

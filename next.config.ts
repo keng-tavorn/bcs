@@ -1,5 +1,6 @@
 import type { NextConfig } from 'next'
 import createNextIntlPlugin from 'next-intl/plugin'
+import { staticSecurityHeaders } from './src/lib/security-headers'
 
 // Messages are compiled when the app is built (next-intl's precompile): the browser then formats them without the ICU
 // parser, some 9 KB gzip less in the first JavaScript of every page — a LIFF page loads at most 200 KB gzip with the LINE
@@ -35,6 +36,9 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
   serverExternalPackages: ['exceljs', '@react-pdf/renderer'],
+  // Every response, pages and files alike (NFR-SEC-02, NEW-141); each page's Content-Security-Policy comes from
+  // src/proxy.ts. HSTS is decided by APP_URL when the app is built — on Vercel the environment's own value.
+  headers: async () => [{ source: '/:path*', headers: staticSecurityHeaders({ https: (process.env.APP_URL ?? '').startsWith('https://') }) }],
   outputFileTracingIncludes: { '/procurement/**': PDF_FILES, '/requests/**': PDF_FILES, '/api/inngest': [...PDF_FILES, ...SEED_FILES], '/admin/line': RICH_MENU_IMAGES },
 }
 

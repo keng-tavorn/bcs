@@ -17,9 +17,10 @@ export default defineConfig({
   resolve: { alias },
   test: {
     projects: [
+      // tests/security: headers, cookies and the other checks of the security plan (NEW-141 to NEW-143) that need no database
       {
         extends: true,
-        test: { name: 'unit', include: ['tests/unit/**/*.test.{ts,tsx}', 'src/**/*.test.{ts,tsx}'], environment: 'node' },
+        test: { name: 'unit', include: ['tests/unit/**/*.test.{ts,tsx}', 'tests/security/**/*.test.ts', 'src/**/*.test.{ts,tsx}'], environment: 'node' },
       },
       { extends: true, test: { name: 'golden', include: ['tests/golden/**/*.test.ts'], environment: 'node' } },
       // Property runs make thousands of operations per test; under coverage they take longer than the 5 s default

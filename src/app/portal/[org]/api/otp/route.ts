@@ -1,5 +1,6 @@
 import { localeCookieName } from '@/i18n/locales'
-import { LOCALE_COOKIE_MAX_AGE_SECONDS, MS_PER_HOUR } from '@/lib/constants'
+import { localeCookieOptions } from '@/lib/locale-cookie'
+import { MS_PER_HOUR } from '@/lib/constants'
 import { supplierSettingsOf } from '@/lib/org-settings'
 import { verifyPortalOtp } from '@/server/portal/commands'
 import { portalRequest, sameOrigin } from '@/server/portal/http'
@@ -43,6 +44,6 @@ export async function POST(request: Request, { params }: { params: Promise<{ org
   res.cookies.set(PORTAL_CSRF_COOKIE, r.data.csrfToken, portalCookieOptions(req.org, { maxAgeMs, httpOnly: false }))
   res.cookies.set(PORTAL_PENDING_COOKIE, '', portalCookieOptions(req.org, { maxAgeMs: 0 }))
   // the pages speak the contact's language (S7-08 · SupplierContact.locale, changed on /portal/<org>/profile)
-  res.cookies.set(localeCookieName, r.data.locale, { path: '/', sameSite: 'lax', maxAge: LOCALE_COOKIE_MAX_AGE_SECONDS })
+  res.cookies.set(localeCookieName, r.data.locale, localeCookieOptions())
   return res
 }

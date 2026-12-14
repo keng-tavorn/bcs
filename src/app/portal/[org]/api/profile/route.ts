@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import { localeCookieName } from '@/i18n/locales'
-import { LOCALE_COOKIE_MAX_AGE_SECONDS } from '@/lib/constants'
+import { localeCookieOptions } from '@/lib/locale-cookie'
 import { portalAuthorize } from '@/server/portal/authz'
 import { portalRequest, postSession } from '@/server/portal/http'
 import { PORTAL_CSRF_COOKIE, PORTAL_SESSION_COOKIE, portalCookieOptions } from '@/server/portal/session'
@@ -31,7 +31,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ org
     if (!r.ok) return seeOther(req.org, '/profile', { error: r.error.code })
     const [page, query] = next.split('?')
     const res = seeOther(req.org, page!, query ? Object.fromEntries(new URLSearchParams(query)) : { saved: 1 })
-    res.cookies.set(localeCookieName, locale, { path: '/', sameSite: 'lax', maxAge: LOCALE_COOKIE_MAX_AGE_SECONDS })
+    res.cookies.set(localeCookieName, locale, localeCookieOptions())
     return res
   }
   if (field(form, 'action') === 'close') {

@@ -9,6 +9,7 @@ import { getEnv } from '@/lib/env'
 import { newId } from '@/lib/ids'
 import { prisma } from '@/server/db/client'
 import { recordAuthEvent } from './auth-events'
+import { authCookieOptions } from './cookie-options'
 import { liffIdToken } from './liff'
 import { beginLoginAttempt, clientIp, ipPrefix, normalizeEmail, settleLoginAttempt } from './lockout'
 import { sendPasswordResetEmail } from './emails'
@@ -55,9 +56,8 @@ export const auth = betterAuth({
   database: prismaAdapter(prisma, { provider: 'postgresql' }),
   advanced: {
     database: { generateId: () => newId() },
-    cookiePrefix: 'bcs',
-    // Secure cookies whenever the app is served over https (NFR-SEC-02), however the scheme was written
-    useSecureCookies: new URL(env.APP_URL).protocol === 'https:',
+    // bcs.* cookies, Secure whenever the app is served over https (NFR-SEC-02)
+    ...authCookieOptions(env.APP_URL),
   },
   emailAndPassword: {
     enabled: true,

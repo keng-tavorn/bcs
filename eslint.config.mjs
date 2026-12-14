@@ -213,6 +213,7 @@ export default defineConfig([
   globalIgnores([
     '.next/**',
     '.next-e2e/**',
+    '.next-zap/**',
     '.e2e-runs/**',
     'out/**',
     'coverage/**',

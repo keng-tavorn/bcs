@@ -1,5 +1,6 @@
 import en from '../../../messages/en.json'
 import th from '../../../messages/th.json'
+import { OFFLINE_CONTENT_SECURITY_POLICY, OFFLINE_RETRY_HANDLER } from '@/lib/security-headers'
 import { THEME_COLORS } from '@/ui/theme'
 
 // Offline page (FR-PLT-005 AC2): plain HTML with its own styles so it renders from the service-worker cache without
@@ -34,7 +35,7 @@ const HTML = `<!doctype html>
 <main>
   <h1>${escape(th.pwa.offlineTitle)}</h1>
   <p>${escape(th.pwa.offlineBody)}</p>
-  <button type="button" onclick="location.reload()">${escape(th.pwa.retry)}</button>
+  <button type="button" onclick="${OFFLINE_RETRY_HANDLER}">${escape(th.pwa.retry)}</button>
   <hr>
   <p lang="en">${escape(en.pwa.offlineTitle)}. ${escape(en.pwa.offlineBody)}</p>
 </main>
@@ -43,5 +44,6 @@ const HTML = `<!doctype html>
 `
 
 export function GET() {
-  return new Response(HTML, { headers: { 'content-type': 'text/html; charset=utf-8' } })
+  // Its own policy (src/proxy.ts skips this path): it loads nothing, and only its retry handler may run (NEW-141)
+  return new Response(HTML, { headers: { 'content-type': 'text/html; charset=utf-8', 'content-security-policy': OFFLINE_CONTENT_SECURITY_POLICY } })
 }

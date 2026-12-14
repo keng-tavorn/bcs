@@ -209,7 +209,7 @@ const gates: Gate[] = [
   },
   {
     name: 'unit',
-    run: () => vitestGate('unit', ['tests/unit', 'src'], ' unit ', 'กฎในโค้ดทำงานผิดจากที่ออกแบบ').result,
+    run: () => vitestGate('unit', ['tests/unit', 'tests/security', 'src'], ' unit ', 'กฎในโค้ดทำงานผิดจากที่ออกแบบ').result,
   },
   {
     name: 'golden',

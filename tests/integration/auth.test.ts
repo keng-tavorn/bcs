@@ -466,3 +466,59 @@ describe('[FR-AUTH-003/AC3] devices', () => {
     expect(await prisma.session.count({ where: { id: strangerSession.id } })).toBe(1)
   })
 })
+
+// ZAP baseline reports "Absence of Anti-CSRF Tokens" on /login and /forgot-password (NEW-141). Those forms post JSON to
+// Better Auth with fetch, and Better Auth itself refuses a request from another site: this keeps that true.
+describe('[NFR-SEC-06] Better Auth refuses requests from another site', () => {
+  const FOREIGN = 'https://evil.example'
+
+  function authRequest(path: string, init: { origin?: string; cookie?: string; type?: string; body: string; ip: string }) {
+    const env = getEnv()
+    const headers: Record<string, string> = { 'content-type': init.type ?? 'application/json', 'x-forwarded-for': init.ip }
+    if (init.origin) headers.origin = init.origin
+    if (init.cookie) headers.cookie = init.cookie
+    return auth.handler(new Request(`${env.BETTER_AUTH_URL}/api/auth/${path}`, { method: 'POST', headers, body: init.body }))
+  }
+
+  it('a sign-in with the right password from another origin gets 403 and no session cookie', async () => {
+    const org = await createOrg()
+    const { email } = await activatedMember(org.id)
+    const res = await authRequest('sign-in/email', { origin: FOREIGN, body: JSON.stringify({ email, password: PASSWORD }), ip: '198.51.100.61' })
+    expect(res.status).toBe(403)
+    expect(res.headers.getSetCookie()).toEqual([])
+  })
+
+  it('a form post with a cookie and no Origin gets 403', async () => {
+    const org = await createOrg()
+    const { email } = await activatedMember(org.id)
+    const res = await authRequest('sign-in/email', {
+      cookie: 'bcs.session_token=x',
+      type: 'application/x-www-form-urlencoded',
+      body: new URLSearchParams({ email, password: PASSWORD }).toString(),
+      ip: '198.51.100.62',
+    })
+    expect(res.status).toBe(403)
+    expect(res.headers.getSetCookie()).toEqual([])
+  })
+
+  it('a password reset asked from another origin with the user\'s cookie gets 403 and sends no e-mail', async () => {
+    const org = await createOrg()
+    const { email } = await activatedMember(org.id)
+    const { cookie } = await signIn(email, PASSWORD, '198.51.100.63')
+    const res = await authRequest('request-password-reset', { origin: FOREIGN, cookie, body: JSON.stringify({ email, redirectTo: '/reset-password' }), ip: '198.51.100.63' })
+    expect(res.status).toBe(403)
+    expect(lastMailTo(email)).toBeUndefined()
+  })
+
+  it('a reset link that would send the user to another site gets 403', async () => {
+    const org = await createOrg()
+    const { email } = await activatedMember(org.id)
+    const res = await authRequest('request-password-reset', {
+      origin: getEnv().APP_URL,
+      body: JSON.stringify({ email, redirectTo: `${FOREIGN}/steal` }),
+      ip: '198.51.100.64',
+    })
+    expect(res.status).toBe(403)
+    expect(lastMailTo(email)).toBeUndefined()
+  })
+})

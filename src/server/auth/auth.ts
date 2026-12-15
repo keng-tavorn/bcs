@@ -58,6 +58,9 @@ export const auth = betterAuth({
     database: { generateId: () => newId() },
     // bcs.* cookies, Secure whenever the app is served over https (NFR-SEC-02)
     ...authCookieOptions(env.APP_URL),
+    // Refuse a request from another origin (NFR-SEC-06). This is Better Auth's default outside tests; it turns the
+    // check off by itself under Vitest, so it is set here to make the tests run the check the server runs (NEW-141).
+    disableOriginCheck: false,
   },
   emailAndPassword: {
     enabled: true,

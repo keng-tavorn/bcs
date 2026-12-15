@@ -107,6 +107,8 @@ export async function flagRequest(
         matchedRequestIds: [...f.matchedRequestIds],
         detail,
         ...(f.kind === 'DUPLICATE' ? { acknowledgedReason: reason, acknowledgedById: actor } : {}),
+        // The submit's own time, as its events carry: reports count flags by it (src/server/services/reports/workflow.ts)
+        createdAt: ctx.now,
       },
     })
     events.push({ type: 'request.flagged', aggregateType: 'Request', aggregateId: request.id, data: { kind: f.kind, routeNo, matchedRequestIds: [...f.matchedRequestIds], ...detail } })

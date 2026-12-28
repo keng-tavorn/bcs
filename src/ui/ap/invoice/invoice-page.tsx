@@ -73,6 +73,7 @@ function sourceText(t: T, s: { readonly source: string; readonly count: number }
 function codingViews(t: T, data: ApInvoicePageData): CodingLineView[] {
   return data.lines.map((l) => ({
     id: l.id,
+    poLineId: l.poLineId,
     lineNo: l.lineNo,
     description: l.description,
     accountCode: l.accountCode,

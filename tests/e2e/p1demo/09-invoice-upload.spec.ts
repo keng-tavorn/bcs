@@ -103,7 +103,7 @@ test('@p1demo [FR-AP-101/AC1] [FR-AP-103/AC2] [FR-AP-105/AC2] [FR-AP-105/AC3] sc
   await lines.getByLabel(th('apInvoice.lines.unitPriceOf', { no: 1 })).filter({ visible: true }).fill(typed(unitPrice))
   await lines.getByRole('button', { name: th('apInvoice.lines.save') }).click()
   await expect(lines.getByText(th('apInvoice.lines.saved'))).toBeVisible({ timeout: 30_000 })
-  await page.reload()
+  // No reload here: the refreshed page brings the lines under new ids, and the coding form on it has to survive that (NEW-147)
   await expect(page.getByRole('region', { name: th('apInvoice.amounts.title') })).toContainText(baht(invoiceNet))
   await confirmCoding(page, { accountCode, proposals })
   const number = await submitDraft(page, 'EXCEPTION')

@@ -76,7 +76,7 @@ const coding = (locale: 'th' | 'en', line: Partial<CodingLineView>) =>
       version={1}
       lines={[
         {
-          id: LINE_ID, lineNo: 1, description: 'ปูนซีเมนต์', accountCode: null, costCenterId: null, costCenterReason: '', whtIncomeTypeCode: null,
+          id: LINE_ID, poLineId: 'po-line-1', lineNo: 1, description: 'ปูนซีเมนต์', accountCode: null, costCenterId: null, costCenterReason: '', whtIncomeTypeCode: null,
           budgetCostCenterId: 'cc-1', confirmed: false, suggestion: { accountCode: '510101', sourceText: 'ใช้ 3 ครั้งใน 12 เดือน', fromHistory: true }, ...line,
         },
       ]}

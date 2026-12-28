@@ -20,25 +20,35 @@ export interface CodingRow {
   readonly incomeType: string
 }
 
-/** What the member changed, by PO line; a line not in it shows what the page says of it */
-export type CodingEdits = Readonly<Record<string, Partial<CodingRow>>>
+/** What the form shows, by PO line */
+export type CodingRows = Readonly<Record<string, CodingRow>>
 
-/**
- * The coding of a line: the page's value with the member's changes over it. The changes are kept by PO line and not by
- * invoice line: saving the quantities and prices writes the invoice's lines anew under new ids (invoice.update), so a
- * form that remembers the old ids finds nothing for the lines the refreshed page brings (NEW-147).
- */
-export function codingRow(line: CodingStart, edits: CodingEdits): CodingRow {
+/** What a line shows before anyone touches it: what is confirmed, else what is suggested */
+function startOf(line: CodingStart): CodingRow {
   return {
     accountCode: line.accountCode ?? line.suggestion?.accountCode ?? null,
     costCenterId: line.costCenterId ?? line.budgetCostCenterId,
     reason: line.costCenterReason,
     incomeType: line.whtIncomeTypeCode ?? NO_WITHHOLDING,
-    ...edits[line.poLineId],
   }
 }
 
-/** The member's changes with one more */
-export function withEdit(edits: CodingEdits, poLineId: string, patch: Partial<CodingRow>): CodingEdits {
-  return { ...edits, [poLineId]: { ...edits[poLineId], ...patch } }
+/**
+ * What the form shows when it opens, kept from then on: a suggestion that moves later (another invoice date reads
+ * another history) never changes a code the member has already looked at; the form warns that they differ instead.
+ * Kept by PO line and not by invoice line: saving the quantities and prices writes the invoice's lines anew under new
+ * ids (invoice.update), so a form that remembers the old ids finds nothing for the refreshed page's lines (NEW-147).
+ */
+export function openingRows(lines: readonly CodingStart[]): CodingRows {
+  return Object.fromEntries(lines.map((l) => [l.poLineId, startOf(l)]))
+}
+
+/** The coding of a line; a PO line the form did not open with starts from the page */
+export function codingRow(line: CodingStart, rows: CodingRows): CodingRow {
+  return rows[line.poLineId] ?? startOf(line)
+}
+
+/** The rows with one line changed */
+export function withEdit(rows: CodingRows, line: CodingStart, patch: Partial<CodingRow>): CodingRows {
+  return { ...rows, [line.poLineId]: { ...codingRow(line, rows), ...patch } }
 }

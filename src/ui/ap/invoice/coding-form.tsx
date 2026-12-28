@@ -9,7 +9,7 @@ import { Combobox } from '../../shadcn/combobox'
 import { Input } from '../../shadcn/input'
 import { Label } from '../../shadcn/label'
 import type { ApOutcome } from './outcome'
-import { codingRow, withEdit, type CodingEdits, type CodingRow } from './coding-rows'
+import { codingRow, openingRows, withEdit, type CodingRow } from './coding-rows'
 import { useApAction, useApErrorText } from './use-ap-action'
 
 /** One line's coding as the form starts it: what is confirmed, else what is suggested */
@@ -65,19 +65,19 @@ export function CodingForm({
   const errorText = useApErrorText()
   const action = useApAction()
   const id = useId()
-  const [edits, setEdits] = useState<CodingEdits>({})
+  const [rows, setRows] = useState(() => openingRows(lines))
   const [missing, setMissing] = useState(false)
   const [done, setDone] = useState(false)
 
-  const set = (poLineId: string, patch: Partial<CodingRow>) => {
-    setEdits((all) => withEdit(all, poLineId, patch))
+  const set = (line: CodingLineView, patch: Partial<CodingRow>) => {
+    setRows((all) => withEdit(all, line, patch))
     setDone(false)
     setMissing(false)
   }
 
   async function onConfirm() {
     const incomplete = lines.some((l) => {
-      const r = codingRow(l, edits)
+      const r = codingRow(l, rows)
       return !r.accountCode || !r.costCenterId || (r.costCenterId !== l.budgetCostCenterId && !r.reason.trim())
     })
     if (incomplete) return setMissing(true)
@@ -87,7 +87,7 @@ export function CodingForm({
           invoiceId,
           version,
           lines: lines.map((l) => {
-            const r = codingRow(l, edits)
+            const r = codingRow(l, rows)
             return {
               invoiceLineId: l.id,
               accountCode: r.accountCode,
@@ -108,7 +108,7 @@ export function CodingForm({
       <p className="text-ink-muted">{t('coding.hint')}</p>
       <ul aria-label={t('coding.title')} className="flex flex-col divide-y divide-line border-y border-line">
         {lines.map((l) => {
-          const r = codingRow(l, edits)
+          const r = codingRow(l, rows)
           const other = r.costCenterId !== l.budgetCostCenterId
           return (
             <li key={l.id} className="@container flex flex-col gap-3 py-3">
@@ -125,7 +125,7 @@ export function CodingForm({
                     id={`${id}-code-${l.lineNo}`}
                     options={choices.accountCodes}
                     value={r.accountCode}
-                    onValueChange={(v) => v && set(l.poLineId, { accountCode: v })}
+                    onValueChange={(v) => v && set(l, { accountCode: v })}
                     placeholder={t('coding.pickCode')}
                     searchPlaceholder={t('coding.searchCode')}
                     emptyText={t('coding.noCode')}
@@ -148,7 +148,7 @@ export function CodingForm({
                     id={`${id}-cc-${l.lineNo}`}
                     options={choices.costCenters}
                     value={r.costCenterId}
-                    onValueChange={(v) => v && set(l.poLineId, { costCenterId: v })}
+                    onValueChange={(v) => v && set(l, { costCenterId: v })}
                     placeholder={t('coding.pickCenter')}
                     searchPlaceholder={t('coding.searchCenter')}
                     emptyText={t('coding.noCenter')}
@@ -163,7 +163,7 @@ export function CodingForm({
                     id={`${id}-wht-${l.lineNo}`}
                     options={choices.incomeTypes}
                     value={r.incomeType}
-                    onValueChange={(v) => v && set(l.poLineId, { incomeType: v })}
+                    onValueChange={(v) => v && set(l, { incomeType: v })}
                     placeholder={t('coding.pickType')}
                     searchPlaceholder={t('coding.searchType')}
                     emptyText={t('coding.noType')}
@@ -180,7 +180,7 @@ export function CodingForm({
                     id={`${id}-reason-${l.lineNo}`}
                     value={r.reason}
                     maxLength={500}
-                    onChange={(e) => set(l.poLineId, { reason: e.target.value })}
+                    onChange={(e) => set(l, { reason: e.target.value })}
                     aria-describedby={`${id}-reason-${l.lineNo}-hint`}
                     aria-invalid={(missing && !r.reason.trim()) || undefined}
                     className="h-11 text-base"
